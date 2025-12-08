@@ -48,3 +48,10 @@ Necesitas un token para acceder a las rutas protegidas.
 
 - Email: `test@gmail.com`
 - Contraseña: `123456`
+
+## Autor Api - Back end - Proyecto Final:
+
+- Nombre Alumno: Ezequiel Torres
+- Profesor: Nicolas Riquelme
+- Tutor/a: Ana Belen Zambon
+
