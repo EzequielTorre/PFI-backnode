@@ -22,10 +22,13 @@ export const deleteProduct = async (req, res) => {
       await productService.deleteProductService(id);
       res.sendStatus(200);
     } else {
-      res.status(400).json(error);
+      return res.status(400).json({ message: "ID es requerido" });
     }
   } catch (error) {
-    res.status(500).send();
+    console.error("deleteProduct error:", error);
+    res
+      .status(500)
+      .json({ message: "Error al eliminar producto", error: error.message });
   }
 };
 
@@ -34,7 +37,10 @@ export const getAllProducts = async (req, res) => {
     const products = await productService.getAllProductsService();
     res.status(200).json(products);
   } catch (error) {
-    res.status(500).json({ message: "Error al obtener productos" });
+    console.error("getAllProducts error:", error);
+    res
+      .status(500)
+      .json({ message: "Error al obtener productos", error: error.message });
   }
 };
 
@@ -49,9 +55,12 @@ export const getProductById = async (req, res) => {
         res.status(404).json({ message: "Producto no encontrado" });
       }
     } else {
-      res.status(400).json(error);
+      return res.status(400).json({ message: "ID es requerido" });
     }
   } catch (error) {
-    res.status(500).send();
+    console.error("getProductById error:", error);
+    res
+      .status(500)
+      .json({ message: "Error al obtener producto", error: error.message });
   }
 };
